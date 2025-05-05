@@ -1,0 +1,127 @@
+const NavBar = () => {
+  return (
+    <div className="navbar bg-base-100 shadow-sm">
+      <div className="w-11/12 mx-auto flex justify-between items-center">
+        <div className="navbar-start">
+          <div className="flex justify-center gap-2">
+            <svg
+              className="w-8"
+              viewBox="0 0 24 24"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeMiterlimit="10"
+              fill="none"
+            >
+              <defs>
+                <linearGradient
+                  id="bangladesh-gradient"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="green" />
+                  <stop offset="100%" stopColor="red" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="3"
+                y="1"
+                width="7"
+                height="12"
+                stroke="url(#bangladesh-gradient)"
+              />
+              <rect
+                x="3"
+                y="17"
+                width="7"
+                height="6"
+                stroke="url(#bangladesh-gradient)"
+              />
+              <rect
+                x="14"
+                y="1"
+                width="7"
+                height="6"
+                stroke="url(#bangladesh-gradient)"
+              />
+              <rect
+                x="14"
+                y="11"
+                width="7"
+                height="12"
+                stroke="url(#bangladesh-gradient)"
+              />
+            </svg>
+
+            <a className="text-2xl">
+              Zap<span className="text-green-500">My</span>Bill
+            </a>
+          </div>
+        </div>
+        <div className="navbar-center hidden lg:flex">
+          <ul className="menu menu-horizontal px-1">
+            <li>
+              <a>Bills Page</a>
+            </li>
+          </ul>
+        </div>
+        <div className="hidden lg:flex navbar-end gap-6">
+        <a href="#_" className="relative inline-flex items-center justify-center px-8 py-2 text-lg font-medium tracking-tighter  text-white bg-gray-800 rounded-md group">
+    <span className="absolute inset-0 w-full h-full mt-1 ml-1 transition-all duration-300 ease-in-out bg-blue-500 rounded-md group-hover:mt-0 group-hover:ml-0"></span>
+    <span className="absolute inset-0 w-full h-full bg-white rounded-md "></span>
+    <span className="absolute inset-0 w-full h-full transition-all duration-200 ease-in-out delay-100 bg-blue-500 rounded-md opacity-0 group-hover:opacity-100 "></span>
+    <span className="relative text-black transition-colors duration-200 ease-in-out delay-100 group-hover:text-white">Login</span>
+</a>
+<a href="#_" className="relative px-5 py-2 font-medium text-white group">
+    <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-0 -skew-x-12 bg-green-500 group-hover:bg-green-700 group-hover:skew-x-12"></span>
+    <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform skew-x-12 bg-green-700 group-hover:bg-green-500 group-hover:-skew-x-12"></span>
+
+    <span className="absolute bottom-0 left-0 hidden w-10 h-20 transition-all duration-100 ease-out transform -translate-x-8 translate-y-10 bg-green-600 -rotate-12"></span>
+    <span className="absolute bottom-0 right-0 hidden w-10 h-20 transition-all duration-100 ease-out transform translate-x-10 translate-y-8 bg-green-400 -rotate-12"></span>
+    <span className="relative">Register</span>
+</a>
+        </div>
+
+        {/* Hamburger Menu for mobile screens in the right corner */}
+        <div className="flex lg:hidden navbar-end relative">
+          <div className="dropdown">
+            <div tabIndex={0} role="button" className="btn btn-ghost">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h8m-8 6h16"
+                />
+              </svg>
+            </div>
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content absolute right-0 mt-3.5 w-40 bg-base-100 rounded-box p-2 shadow z-10"
+            >
+              <li>
+                <a>Bills Page</a>
+              </li>
+              <li>
+                <a className="">Login</a>
+              </li>
+              <li>
+                <a className="">Register</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default NavBar;
