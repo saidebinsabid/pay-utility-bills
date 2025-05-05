@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const NavBar = () => {
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -55,9 +57,9 @@ const NavBar = () => {
               />
             </svg>
 
-            <a className="text-2xl">
+            <Link to="/" className="text-2xl">
               Zap<span className="text-green-500">My</span>Bill
-            </a>
+            </Link>
           </div>
         </div>
         <div className="navbar-center hidden lg:flex">
@@ -68,20 +70,28 @@ const NavBar = () => {
           </ul>
         </div>
         <div className="hidden lg:flex navbar-end gap-6">
-        <a href="#_" className="relative inline-flex items-center justify-center px-8 py-2 text-lg font-medium tracking-tighter  text-white bg-gray-800 rounded-md group">
-    <span className="absolute inset-0 w-full h-full mt-1 ml-1 transition-all duration-300 ease-in-out bg-blue-500 rounded-md group-hover:mt-0 group-hover:ml-0"></span>
-    <span className="absolute inset-0 w-full h-full bg-white rounded-md "></span>
-    <span className="absolute inset-0 w-full h-full transition-all duration-200 ease-in-out delay-100 bg-blue-500 rounded-md opacity-0 group-hover:opacity-100 "></span>
-    <span className="relative text-black transition-colors duration-200 ease-in-out delay-100 group-hover:text-white">Login</span>
-</a>
-<a href="#_" className="relative px-5 py-2 font-medium text-white group">
-    <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-0 -skew-x-12 bg-green-500 group-hover:bg-green-700 group-hover:skew-x-12"></span>
-    <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform skew-x-12 bg-green-700 group-hover:bg-green-500 group-hover:-skew-x-12"></span>
+          <Link
+            to="/auth/login"
+            className="relative inline-flex items-center justify-center px-8 py-2 text-lg font-medium tracking-tighter  text-white bg-gray-800 rounded-md group"
+          >
+            <span className="absolute inset-0 w-full h-full mt-1 ml-1 transition-all duration-300 ease-in-out bg-blue-500 rounded-md group-hover:mt-0 group-hover:ml-0"></span>
+            <span className="absolute inset-0 w-full h-full bg-white rounded-md "></span>
+            <span className="absolute inset-0 w-full h-full transition-all duration-200 ease-in-out delay-100 bg-blue-500 rounded-md opacity-0 group-hover:opacity-100 "></span>
+            <span className="relative text-black transition-colors duration-200 ease-in-out delay-100 group-hover:text-white">
+              Login
+            </span>
+          </Link>
+          <Link
+            to="/auth/register"
+            className="relative px-5 py-2 font-medium text-white group"
+          >
+            <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-0 -skew-x-12 bg-green-500 group-hover:bg-green-700 group-hover:skew-x-12"></span>
+            <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform skew-x-12 bg-green-700 group-hover:bg-green-500 group-hover:-skew-x-12"></span>
 
-    <span className="absolute bottom-0 left-0 hidden w-10 h-20 transition-all duration-100 ease-out transform -translate-x-8 translate-y-10 bg-green-600 -rotate-12"></span>
-    <span className="absolute bottom-0 right-0 hidden w-10 h-20 transition-all duration-100 ease-out transform translate-x-10 translate-y-8 bg-green-400 -rotate-12"></span>
-    <span className="relative">Register</span>
-</a>
+            <span className="absolute bottom-0 left-0 hidden w-10 h-20 transition-all duration-100 ease-out transform -translate-x-8 translate-y-10 bg-green-600 -rotate-12"></span>
+            <span className="absolute bottom-0 right-0 hidden w-10 h-20 transition-all duration-100 ease-out transform translate-x-10 translate-y-8 bg-green-400 -rotate-12"></span>
+            <span className="relative">Register</span>
+          </Link>
         </div>
 
         {/* Hamburger Menu for mobile screens in the right corner */}
@@ -111,10 +121,14 @@ const NavBar = () => {
                 <a>Bills Page</a>
               </li>
               <li>
-                <a className="">Login</a>
+                <Link to="/auth/login" className="">
+                  Login
+                </Link>
               </li>
               <li>
-                <a className="">Register</a>
+                <Link to="/auth/register" className="">
+                  Register
+                </Link>
               </li>
             </ul>
           </div>
