@@ -1,18 +1,28 @@
-import React from "react";
-import { Link } from "react-router";
-<form>
-  <fieldset className="fieldset">
-    <label className="label">Email</label>
-    <input type="email" className="input" placeholder="Email" />
-    <label className="label">Password</label>
-    <input type="password" className="input" placeholder="Password" />
-    <div>
-      <a className="link link-hover">Forgot password?</a>
-    </div>
-    <button className="btn btn-neutral mt-4">Login</button>
-  </fieldset>
-</form>;
+import React, { use, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { AuthContext } from "../Provider/AuthProvider";
+
 const Login = () => {
+  const { signInUser} = use(AuthContext)
+  const location = useLocation();
+  const navigate = useNavigate()
+  // console.log(location);
+  const [errorMessage, setErrorMessage] = useState("");
+  const handleLogin = (e)=>{
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+    // console.log(email, password);
+    signInUser(email, password)
+    .then(() => {
+      alert('Login Successfully');
+      navigate(location.state?.from?.pathname || "/");
+    })
+    .catch(error =>{
+      setErrorMessage(error.code)
+    })
+  }
   return (
     <div className="w-11/12 mx-auto flex flex-col items-center space-y-3 my-16">
       <div className="text-center space-y-3">
@@ -22,13 +32,14 @@ const Login = () => {
           <br /> all in one place.
         </p>
       </div>
-      <form className="w-full max-w-sm mx-auto px-4">
+      <form onSubmit={handleLogin} className="w-full max-w-sm mx-auto px-4">
         <fieldset className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email
             </label>
             <input
+            name='email'
               type="email"
               className="input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
               placeholder="Email"
@@ -39,6 +50,7 @@ const Login = () => {
               Password
             </label>
             <input
+            name='password'
               type="password"
               className="input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
               placeholder="Password"

@@ -7,13 +7,21 @@ import nescoImg from "../assets/images/nesco.png";
 import wasaImg from "../assets/images/wasa.png";
 import btclImg from "../assets/images/btcl.svg";
 import carnivalImg from "../assets/images/carnival.svg";
+import creditImg from "../assets/images/credit.png";
+import tistaImg from "../assets/images/tista.jpg";
+import pdbImg from "../assets/images/pdb.png";
+import wpdaImg from "../assets/images/wapda.png";
 const OrganizationCarousel = () => {
   const organizations = [
     { name: "DESCO", logo: descoImg },
     { name: "NESCO", logo: nescoImg },
     { name: "WASA", logo: wasaImg },
-    { name: "Bank A", logo: btclImg },
-    { name: "Bank B", logo: carnivalImg },
+    { name: "BTCL", logo: btclImg },
+    { name: "CARNIVAL", logo: carnivalImg },
+    { name: "VISA", logo: creditImg },
+    { name: "TISTA", logo: tistaImg },
+    { name: "PDB", logo: pdbImg },
+    { name: "WPDA", logo: wpdaImg },
   ];
   return (
     <div className="my-16 w-11/12 mx-auto">

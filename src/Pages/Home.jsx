@@ -3,6 +3,7 @@ import Hero from '../Components/Hero';
 import OrganizationCarousel from '../Components/OrganizationCarousel';
 
 const Home = () => {
+
     return (
         <div>
             <Hero></Hero>

@@ -1,0 +1,66 @@
+[
+    {
+      "id": 1,
+      "bill_type": "electricity",
+      "icon": "https://cdn-icons-png.freepik.com/256/2990/2990873.png?ga=GA1.1.342230302.1735884929&semt=ais_hybrid",
+      "organization_img": "https://i.ibb.co.com/Y4Y1FP8t/desco-BChh-NXl-R.png",
+      "organization": "DESCO",
+      "amount": 1750,
+      "due-date": "2025-03-22T06:57:58.110Z"
+    },
+    {
+      "id": 2,
+      "bill_type": "electricity",
+      "icon": "https://cdn-icons-png.freepik.com/256/2990/2990873.png?ga=GA1.1.342230302.1735884929&semt=ais_hybrid",
+      "organization_img": "https://i.ibb.co.com/jP5s6yyw/wapda.png",
+      "organization": "WAPDA",
+      "amount": 1995,
+      "due-date": "2025-04-01T06:57:58.110Z"
+    },
+    {
+      "id": 3,
+      "bill_type": "gas",
+      "icon": "https://cdn-icons-png.freepik.com/256/13505/13505965.png?ga=GA1.1.342230302.1735884929&semt=ais_hybrid",
+      "organization_img": "https://i.ibb.co.com/99tDyRbk/tista.jpg",
+      "organization": "Tista",
+      "amount": 1420,
+      "due-date": "2025-03-28T06:57:58.110Z"
+    },
+    {
+      "id": 4,
+      "bill_type": "internet",
+      "icon": "https://cdn-icons-png.freepik.com/256/515/515636.png?ga=GA1.1.342230302.1735884929&semt=ais_hybrid",
+      "organization_img": "https://i.ibb.co.com/0R06f5tQ/Screenshot-2025-05-05-220321.png",
+      "organization": "BTCL",
+      "amount": 1100,
+      "due-date": "2025-03-25T06:57:58.110Z"
+    },
+    {
+      "id": 5,
+      "bill_type": "water",
+      "icon": "https://cdn-icons-png.freepik.com/256/5824/5824199.png?ga=GA1.1.342230302.1735884929&semt=ais_hybrid",
+      "organization_img": "https://i.ibb.co.com/fJ2sVxS/wasa.png",
+      "organization": "WASA",
+      "amount": 980,
+      "due-date": "2025-03-20T06:57:58.110Z"
+    },
+    {
+      "id": 6,
+      "bill_type": "credit card",
+      "icon": "https://cdn-icons-png.freepik.com/256/9334/9334622.png?ga=GA1.1.342230302.1735884929&semt=ais_hybrid",
+      "organization_img": "https://i.ibb.co.com/xqQSyQ7Y/credit.png",
+      "organization": "Dutch-Bangla Bank",
+      "amount": 6150,
+      "due-date": "2025-03-30T06:57:58.110Z"
+    },
+    {
+      "id": 7,
+      "bill_type": "internet",
+      "icon": "https://cdn-icons-png.freepik.com/256/515/515636.png?ga=GA1.1.342230302.1735884929&semt=ais_hybrid",
+      "organization_img": "https://i.ibb.co.com/g0yyBsW/Screenshot-2025-05-05-220639.png",
+      "organization": "Carnival",
+      "amount": 1200,
+      "due-date": "2025-03-25T06:57:58.110Z"
+    }
+  ]
+  
