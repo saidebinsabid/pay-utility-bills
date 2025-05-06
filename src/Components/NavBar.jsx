@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom"; // Use 'react-router-dom' for routing
 import { useContext } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
+import Loading from "../Pages/Loading";
 
 const NavBar = () => {
-  const { user, logoutUser } = useContext(AuthContext);
+  const { user, logoutUser, loading } = useContext(AuthContext);
+  if(loading){
+    return <Loading></Loading>
+  }
 
   return (
     <div className="navbar bg-base-100 shadow-sm">
