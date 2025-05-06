@@ -172,6 +172,9 @@ const NavBar = () => {
                   <Link to="/profile">My Profile</Link>
                 </li>
                 <li>
+              <Link to="/bills">Bills Page</Link>
+            </li>
+                <li>
                   <button
                     onClick={async () => {
                       await logoutUser();
