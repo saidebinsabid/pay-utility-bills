@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { use, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -8,8 +8,10 @@ import banner1 from "../assets/images/banner1.png";
 import banner2 from "../assets/images/banner2.png";
 import banner3 from "../assets/images/banner3.png";
 import banner4 from "../assets/images/banner4.png";
+import { AuthContext } from "../Provider/AuthProvider";
 
 const Hero = () => {
+  const { user } = use(AuthContext);
   const swiperRef = useRef(null);
 
   const slides = [
@@ -68,15 +70,20 @@ const Hero = () => {
                 <p className="text-gray-300 text-sm sm:text-base md:text-lg max-w-[85%]">
                   {slide.desc}
                 </p>
-                <a
-                  href="#_"
-                  aria-label="Get Started"
-                  className="relative inline-flex items-center justify-center px-10 py-4 overflow-hidden font-mono font-medium tracking-tighter text-white bg-gray-800 rounded-lg group"
-                >
-                  <span className="absolute w-0 h-0 transition-all duration-500 ease-out bg-green-500 rounded-full group-hover:w-56 group-hover:h-56"></span>
-                  <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-gray-700"></span>
-                  <span className="relative z-10">Get Started</span>
-                </a>
+
+                {user ? (
+                  ""
+                ) : (
+                  <a
+                    href="#_"
+                    aria-label="Get Started"
+                    className="relative inline-flex items-center justify-center px-10 py-4 overflow-hidden font-mono font-medium tracking-tighter text-white bg-gray-800 rounded-lg group"
+                  >
+                    <span className="absolute w-0 h-0 transition-all duration-500 ease-out bg-green-500 rounded-full group-hover:w-56 group-hover:h-56"></span>
+                    <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-gray-700"></span>
+                    <span className="relative z-10">Get Started</span>
+                  </a>
+                )}
               </div>
             </div>
           </SwiperSlide>
