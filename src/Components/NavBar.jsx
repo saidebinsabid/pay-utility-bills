@@ -5,8 +5,8 @@ import Loading from "../Pages/Loading";
 
 const NavBar = () => {
   const { user, logoutUser, loading } = useContext(AuthContext);
-  if(loading){
-    return <Loading></Loading>
+  if (loading) {
+    return <Loading></Loading>;
   }
 
   return (
@@ -86,37 +86,43 @@ const NavBar = () => {
 
         <div className="hidden lg:flex navbar-end gap-6">
           {user ? (
-            <div className="dropdown dropdown-end">
-              <div
-                tabIndex={0}
-                role="button"
-                className="btn btn-ghost btn-circle avatar"
-              >
-                <div className="w-10 rounded-full">
-                  <img
-                    src={
-                      user.photoURL ||
-                      "https://img.daisyui.com/images/profile/demo/yellingcat@192.webp"
-                    }
-                    alt="user avatar"
-                  />
+            <>
+              <span className="text-sm font-semibold text-green-600">
+                ৳{user.credit || 0}
+              </span>
+
+              <div className="dropdown dropdown-end">
+                <div
+                  tabIndex={0}
+                  role="button"
+                  className="btn btn-ghost btn-circle avatar"
+                >
+                  <div className="w-10 rounded-full">
+                    <img
+                      src={
+                        user.photoURL ||
+                        "https://img.daisyui.com/images/profile/demo/yellingcat@192.webp"
+                      }
+                      alt="user avatar"
+                    />
+                  </div>
                 </div>
+                <ul
+                  tabIndex={0}
+                  className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52"
+                >
+                  <li>
+                    <Link to="/bills">Bills Page</Link>
+                  </li>
+                  <li>
+                    <Link to="/profile">My Profile</Link>{" "}
+                  </li>
+                  <li>
+                    <button onClick={logoutUser}>Sign Out</button>
+                  </li>
+                </ul>
               </div>
-              <ul
-                tabIndex={0}
-                className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52"
-              >
-                <li>
-                  <Link to="/bills">Bills Page</Link>
-                </li>
-                <li>
-                  <Link to="/profile">My Profile</Link>{" "}
-                </li>
-                <li>
-                  <button onClick={logoutUser}>Sign Out</button>
-                </li>
-              </ul>
-            </div>
+            </>
           ) : (
             <>
               <Link
@@ -172,8 +178,8 @@ const NavBar = () => {
                   <Link to="/profile">My Profile</Link>
                 </li>
                 <li>
-              <Link to="/bills">Bills Page</Link>
-            </li>
+                  <Link to="/bills">Bills Page</Link>
+                </li>
                 <li>
                   <button
                     onClick={async () => {
