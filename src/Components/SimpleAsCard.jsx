@@ -24,8 +24,7 @@ const SimpleAsCard = () => {
           Pay Your all Utility & Service Bill
         </p>
         <span className="text-gray-500">
-        Quickly pay any utility or service bill using your available <br />
-        credit balance
+        Quickly pay any utility or service bill using your available credit balance
         </span>
       </div>
     </div>
