@@ -24,7 +24,7 @@ const OrganizationCarousel = () => {
     { name: "WPDA", logo: wpdaImg },
   ];
   return (
-    <div className="my-16 w-11/12 mx-auto">
+    <div className="my-24 w-11/12 mx-auto">
         <div className="relative px-4 sm:px-0">
       <h3 className="text-3xl font-semibold text-black text-center mb-6">
         Trusted by Leading Organizations

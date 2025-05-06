@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "purpose": "Easy to Use",
+    "description": "Our website is simple and intuitive, perfect for all users. You can pay utility bills and access services with just a few clicks.",
+    "icon": "https://cdn-icons-png.flaticon.com/128/8151/8151744.png"
+  },
+  {
+    "id": 2,
+    "purpose": "Fast Payments",
+    "description": "Enjoy lightning-fast transactions that save you time. Payments are processed instantly with real-time confirmation.",
+    "icon": "https://cdn-icons-png.flaticon.com/128/4721/4721635.png"
+  },
+  {
+    "id": 3,
+    "purpose": "Lower Fees",
+    "description": "Our platform offers minimal transaction fees with no hidden charges. Save more with every payment you make.",
+    "icon": "https://cdn-icons-png.flaticon.com/128/2150/2150150.png"
+  },
+  {
+    "id": 4,
+    "purpose": "100% Secure",
+    "description": "We prioritize your safety with strong encryption and multi-layer protection. All your data and transactions are fully secure.",
+    "icon": "https://cdn-icons-png.flaticon.com/128/16166/16166106.png"
+  }
+]

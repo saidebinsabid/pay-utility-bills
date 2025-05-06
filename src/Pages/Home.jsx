@@ -1,6 +1,8 @@
 import React from 'react';
 import Hero from '../Components/Hero';
 import OrganizationCarousel from '../Components/OrganizationCarousel';
+import UseCase from '../Components/UseCase';
+import SimpleAs from '../Components/SimpleAs';
 
 const Home = () => {
 
@@ -8,6 +10,8 @@ const Home = () => {
         <div>
             <Hero></Hero>
             <OrganizationCarousel></OrganizationCarousel>
+            <UseCase></UseCase>
+            <SimpleAs></SimpleAs>
         </div>
     );
 };

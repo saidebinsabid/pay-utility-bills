@@ -75,7 +75,6 @@ const NavBar = () => {
             {user && (
               <li>
                 <Link to="/profile">My Profile</Link>{" "}
-                {/* Use Link for navigation */}
               </li>
             )}
           </ul>
@@ -103,6 +102,9 @@ const NavBar = () => {
                 tabIndex={0}
                 className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52"
               >
+                <li>
+                  <Link to="/bills">Bills Page</Link>
+                </li>
                 <li>
                   <Link to="/profile">My Profile</Link>{" "}
                 </li>

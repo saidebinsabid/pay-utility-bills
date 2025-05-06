@@ -40,7 +40,7 @@ const BillCard = ({ bill }) => {
         </p>
         <p>Due Date: {formattedDate}</p>
         <button className="mt-2 px-2 py-2 w-44 bg-green-600 hover:bg-green-700 text-white rounded">
-          Pay Bill
+          See Details
         </button>
       </div>
     </div>
