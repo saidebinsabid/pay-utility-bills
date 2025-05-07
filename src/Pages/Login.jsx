@@ -1,9 +1,10 @@
 import React, { use, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
+import { toast } from "react-toastify";
 
 const Login = () => {
-  const { signInUser} = use(AuthContext)
+  const { signInUser, setLoading} = use(AuthContext)
   const location = useLocation();
   const navigate = useNavigate()
   // console.log(location);
@@ -15,14 +16,17 @@ const Login = () => {
     const password = form.password.value;
     // console.log(email, password);
     signInUser(email, password)
-    .then(() => {
-      alert('Login Successfully');
-      const redirectTo = location.state?.from?.pathname || "/";
-        navigate(redirectTo, { replace: true });
-    })
-    .catch(error =>{
-      setErrorMessage(error.code)
-    })
+  .then(() => {
+    toast.success("Login Successfully");
+    const redirectTo = location.state?.from?.pathname || "/";
+    navigate(redirectTo, { replace: true });
+  })
+  .catch(error => {
+    toast.error(error.code || "Login failed");
+    setErrorMessage(error.message);
+    setLoading(false);
+  });
+
   }
   return (
     <div className="w-11/12 mx-auto flex flex-col items-center space-y-3 my-16">
@@ -58,10 +62,11 @@ const Login = () => {
             />
           </div>
           <div className="text-right">
-            <a href="#" className="text-sm text-green-600 hover:underline">
+            <span href="#" className="text-sm text-green-600 hover:underline">
               Forgot password?
-            </a>
+            </span>
           </div>
+          {errorMessage && <p className="text-red-400 text-xs">{errorMessage}</p>}
           <button
             type="submit"
             className="btn w-full py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg"

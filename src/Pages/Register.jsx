@@ -1,9 +1,9 @@
 import React, { use, useState } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
 import { Link, useNavigate } from 'react-router';
-
+import { FcGoogle } from "react-icons/fc";
 const Register = () => {
-  const {createUser, setUser, updateUser} = use(AuthContext);
+  const {createUser, setUser, updateUser, createUserGoogle} = use(AuthContext);
   const [nameError, setNameError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const navigate = useNavigate();
@@ -57,6 +57,48 @@ const Register = () => {
         setLoading(false);
     })
 }
+const handleSignInGoogle = () => {
+  setLoading(true);
+  createUserGoogle()
+    .then(result => {
+      const user = result.user;
+      const name = user.displayName || "Google User";
+      const photo = user.photoURL || "";
+      const email = user.email;
+
+      // Optional: updateUser if you want to modify displayName/photo
+      updateUser({ displayName: name, photoURL: photo })
+        .then(() => {
+          setUser({
+            ...user,
+            displayName: name,
+            photoURL: photo,
+            email: email,
+            credit: 10000,
+          });
+          setLoading(false);
+          navigate(location.state?.from?.pathname || "/", { replace: true });
+        })
+        .catch(error => {
+          console.error("Error updating user profile:", error);
+          // Set user even if updateProfile fails
+          setUser({
+            ...user,
+            displayName: name,
+            photoURL: photo,
+            email: email,
+            credit: 10000,
+          });
+          setLoading(false);
+          navigate(location.state?.from?.pathname || "/", { replace: true });
+        });
+    })
+    .catch(error => {
+      console.error("Google sign-in failed:", error.message);
+      setLoading(false);
+    });
+};
+
   return (
     <div className="w-11/12 mx-auto flex flex-col items-center space-y-6 my-16">
       <div className="text-center space-y-3">
@@ -128,6 +170,7 @@ const Register = () => {
           </p>
         </fieldset>
       </form>
+      <button onClick={handleSignInGoogle} className='btn'><FcGoogle size={20}/>  Login with Google</button>
     </div>
 
   );
