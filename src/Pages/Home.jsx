@@ -10,7 +10,6 @@ import { toast } from 'react-toastify';
 const Home = () => {
     const {user} = use(AuthContext)
     const location = useLocation();
-
   useEffect(() => {
     if (location.state?.toastMessage) {
       toast.success(location.state.toastMessage);

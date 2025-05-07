@@ -67,11 +67,10 @@ const Footer = () => {
         <li>
           <NavLink
             to="/bills"
-            className={
-              ({ isActive }) =>
-                isActive
-                  ? "font-semibold text-black border-b-2" // Active state styles
-                  : "text-gray-500"
+            className={({ isActive }) =>
+              isActive
+                ? "font-semibold text-black border-b-2" // Active state styles
+                : "text-gray-500"
             }
           >
             Bills Page
@@ -79,14 +78,16 @@ const Footer = () => {
         </li>
         {user && (
           <li>
-            <NavLink to="/profile"
-            className={
-              ({ isActive }) =>
+            <NavLink
+              to="/profile"
+              className={({ isActive }) =>
                 isActive
                   ? "font-semibold text-black border-b-2" // Active state styles
                   : "text-gray-500"
-            }
-            >My Profile</NavLink>{" "}
+              }
+            >
+              My Profile
+            </NavLink>{" "}
           </li>
         )}
       </ul>

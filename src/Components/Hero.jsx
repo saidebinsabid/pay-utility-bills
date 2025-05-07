@@ -3,11 +3,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-
-import banner1 from "../assets/images/banner1.png";
-import banner2 from "../assets/images/banner2.png";
-import banner3 from "../assets/images/banner3.png";
-import banner4 from "../assets/images/banner4.png";
 import { AuthContext } from "../Provider/AuthProvider";
 import { Link } from "react-router";
 
@@ -17,23 +12,27 @@ const Hero = () => {
 
   const slides = [
     {
-      image: banner1,
+      id: 1,
+      image: "/banner1r.png", // Correct path to images in the public folder
       title:
         "Zap Through Electricity, Gas, Water & Internet Bills—Fast & Easy !",
       desc: "An all-in-one digital hub for all your utility needs. Say goodbye to the hassle of managing multiple accounts and bills. With our platform, you can pay all your utility bills in one place, saving time and effort.",
     },
     {
-      image: banner2,
+      id: 2,
+      image: "/banner2r.png", // Correct path to images in the public folder
       title: "One Platform, All Utilities—Simplified Payments!",
       desc: "Pay bills with confidence and ease, all in one place. No more juggling between different platforms or missing due dates. Our service provides seamless integration for utilities like electricity, water, gas, and internet, ensuring you never miss a payment again.",
     },
     {
-      image: banner3,
+      id: 3,
+      image: "/banner3r.png", // Correct path to images in the public folder
       title: "Seamless Billing. Total Control.",
       desc: "Track, manage, and pay bills—hassle-free. Our platform allows you to easily monitor your utility usage and payments. Get real-time updates and notifications to stay on top of your expenses, giving you complete control over your monthly budget.",
     },
     {
-      image: banner4,
+      id: 4,
+      image: "/banner4.png", // Correct path to images in the public folder
       title: "Effortless Bill Payments Anytime, Anywhere",
       desc: "With our easy-to-use platform, paying bills has never been more convenient. Whether you’re at home, at work, or on the go, simply log in and take care of your bills in minutes. Enjoy the freedom of managing your utility payments from anywhere at any time.",
     },
@@ -54,31 +53,27 @@ const Hero = () => {
         slidesPerGroup={1}
         speed={1000}
         onSwiper={(swiper) => (swiperRef.current = swiper)}
+        className="w-full h-full"
       >
-        {slides.map((slide, index) => (
-          <SwiperSlide key={index}>
-            <div className="relative w-full h-[50vh] sm:h-[60vh] lg:h-[80vh] rounded-2xl overflow-hidden">
+        {slides.map((item) => (
+          <SwiperSlide key={item.id}>
+            <div className="w-full relative rounded-2xl overflow-hidden">
               <img
-                src={slide.image}
-                alt={`Slide ${index + 1}`}
-                className="absolute inset-0 w-full h-full object-cover"
+                src={item.image}
+                alt={item.title}
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-black/10 to-black/60 z-10" />
-              <div className="absolute inset-0 z-20 flex flex-col justify-center items-center text-white text-center space-y-4 px-4 sm:px-8 py-12">
-                <h2 className="text-xl sm:text-3xl md:text-4xl font-bold max-w-[90%] leading-tight">
-                  {slide.title}
-                </h2>
-                <p className="text-gray-300 text-sm sm:text-base md:text-lg max-w-[85%]">
-                  {slide.desc}
-                </p>
+              <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-white text-center px-4 md:space-y-8">
+                <h2 className="text-xl md:text-2xl lg:text-5xl font-bold">{item.title}</h2>
+                <p className="hidden md:block md:text-2xl text-gray-300 mt-4">{item.desc}</p>
 
                 {user ? (
                   ""
                 ) : (
                   <Link
-                   to='/auth/register'
+                    to="/auth/register"
                     aria-label="Get Started"
-                    className="relative inline-flex items-center justify-center px-10 py-4 overflow-hidden font-mono font-medium tracking-tighter text-white bg-gray-800 rounded-lg group"
+                    className="hidden relative lg:inline-flex items-center justify-center px-10 py-4 overflow-hidden font-mono font-medium tracking-tighter text-white bg-gray-800 rounded-lg group"
                   >
                     <span className="absolute w-0 h-0 transition-all duration-500 ease-out bg-green-500 rounded-full group-hover:w-56 group-hover:h-56"></span>
                     <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-gray-700"></span>

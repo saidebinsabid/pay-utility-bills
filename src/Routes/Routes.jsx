@@ -14,11 +14,11 @@ import UpdateProfile from "../Pages/UpdateProfile";
 const router = createBrowserRouter([
   {
     path: "/",
-    Component: HomeLayout,
+    element: <HomeLayout></HomeLayout>,
     children: [
       {
         path: "/",
-        Component: Home,
+        element: <Home></Home>,
       },
       {
         path: "/bills",
@@ -51,7 +51,7 @@ const router = createBrowserRouter([
       {
         path: "/profile/update",
         element:( <PrivateRoute><UpdateProfile></UpdateProfile></PrivateRoute>
-          
+
         ),
       },
     ],

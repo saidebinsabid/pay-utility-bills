@@ -25,40 +25,40 @@ const OrganizationCarousel = () => {
   ];
   return (
     <div className="my-24 w-11/12 mx-auto">
-        <div className="relative px-4 sm:px-0">
-      <h3 className="text-3xl font-semibold text-black text-center mb-6">
-        Trusted by Leading Organizations
-      </h3>
+      <div className="relative px-4 sm:px-0">
+        <h3 className="text-3xl font-semibold text-black text-center mb-6">
+          Trusted by Leading Organizations
+        </h3>
 
-      <Swiper
-        modules={[Autoplay]}
-        spaceBetween={20}
-        slidesPerView={4}
-        loop={true}
-        autoplay={{
-          delay: 2000,
-          disableOnInteraction: false,
-        }}
-        breakpoints={{
-          640: { slidesPerView: 2 },
-          768: { slidesPerView: 3 },
-          1024: { slidesPerView: 4 },
-        }}
-      >
-        {organizations.map((org, index) => (
-          <SwiperSlide key={index}>
-            <div className="flex justify-center items-center">
-              <img
-                src={org.logo}
-                alt={`${org.name} logo`}
-                className="h-16 w-auto sm:h-20 object-contain"
-                loading="lazy"
-              />
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
+        <Swiper
+          modules={[Autoplay]}
+          spaceBetween={20}
+          slidesPerView={4}
+          loop={true}
+          autoplay={{
+            delay: 2000,
+            disableOnInteraction: false,
+          }}
+          breakpoints={{
+            640: { slidesPerView: 2 },
+            768: { slidesPerView: 3 },
+            1024: { slidesPerView: 4 },
+          }}
+        >
+          {organizations.map((org, index) => (
+            <SwiperSlide key={index}>
+              <div className="flex justify-center items-center">
+                <img
+                  src={org.logo}
+                  alt={`${org.name} logo`}
+                  className="h-16 w-auto sm:h-20 object-contain"
+                  loading="lazy"
+                />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </div>
   );
 };
