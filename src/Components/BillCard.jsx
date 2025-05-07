@@ -54,10 +54,10 @@ const BillCard = ({ bill, isPaid }) => {
       <Link
         to={`/billsDetails/${id}`}
         className={`mt-2 px-2 py-2 w-44 ${
-          isPaid ? "bg-gray-400 cursor-default" : "bg-green-600 hover:bg-green-700"
+          isPaid ? "bg-gray-400 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"
         } text-white rounded text-center`}
       >
-        See Details
+        Pay
       </Link>
     </div>
   </div>

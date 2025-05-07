@@ -2,7 +2,7 @@ import React from 'react';
 import NavBar from '../Components/NavBar';
 import { Outlet } from 'react-router';
 import Footer from '../Components/Footer';
-import { ToastContainer } from 'react-toastify';
+
 
 
 const AuthLayout = () => {
@@ -11,8 +11,6 @@ const AuthLayout = () => {
             <header>
                 <NavBar></NavBar>
             </header>
-            <ToastContainer></ToastContainer>
-            
             <main className='min-h-[calc(100vh-288px)]'>
             
                 <Outlet></Outlet>

@@ -32,20 +32,14 @@ const BillsDetailsCard = ({ bills }) => {
       toast.success("Bill paid successfully!");
       setTimeout(() => {
         navigate("/bills", { state: { paidBillId: bills.id } });
-      }, 2500);
+      }, 1500);
     } else {
       toast.error("Insufficient credit to pay the bill.");
     }
   };
   return (
-    <div className="relative flex flex-col bg-base-200 rounded-2xl shadow-md p-6 mb-4 items-center gap-6 max-w-2xl mx-auto">
-      <span
-        className={`absolute right-8 px-3 rounded-2xl ${
-          isPaid ? "bg-green-200" : "bg-red-200"
-        }`}
-      >
-        {isPaid ? "Paid Bill" : "Due Bill"}
-      </span>
+    <div className="flex flex-col md:flex-row bg-base-200 rounded-2xl shadow-md p-6 mb-4 items-center gap-18 max-w-2xl mx-auto">
+     
       <div className="relative bg-base-300">
         <img
           src={organization_img}
@@ -59,7 +53,14 @@ const BillsDetailsCard = ({ bills }) => {
         />
       </div>
 
-      <div className="flex text-center flex-col justify-between flex-1 space-y-2">
+      <div className="relative flex flex-col justify-between flex-1 space-y-2">
+      <span
+        className={`absolute right-8 px-3 rounded-2xl ${
+          isPaid ? "bg-green-200" : "bg-red-200"
+        }`}
+      >
+        {isPaid ? "Paid Bill" : "Due Bill"}
+      </span>
         <h2 className="text-lg font-semibold">{organization}</h2>
         <p className="italic text-gray-600 capitalize">{bill_type} Bill</p>
         <p>
@@ -77,33 +78,6 @@ const BillsDetailsCard = ({ bills }) => {
         >
           {isPaid ? "Paid" : "Pay Bill"}
         </button>
-
-        <Link
-          to="/bills"
-          className="bg-gray-400 relative mt-2 inline-flex items-center justify-center px-2 py-2 w-44 overflow-hidden font-medium text-indigo-600 transition duration-300 ease-out  rounded-full shadow-md group"
-        >
-          <span className="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 translate-x-full bg-slate-900 group-hover:translate-x-0 ease">
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              ></path>
-            </svg>
-          </span>
-
-          <span className="absolute flex items-center justify-center w-full h-full text-gray-800 transition-all duration-300 transform group-hover:-translate-x-full ease">
-            Back to Bills
-          </span>
-          <span className="relative invisible">Back to Bills</span>
-        </Link>
       </div>
     </div>
   );

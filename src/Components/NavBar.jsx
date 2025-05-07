@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"; // Use 'react-router-dom' for routing
+import { Link } from "react-router";
 import { useContext } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import Loading from "../Pages/Loading";
@@ -79,7 +79,7 @@ const NavBar = () => {
                 to="/bills"
                 className={({ isActive }) =>
                   isActive
-                    ? "font-semibold text-black border-b-2" // Active state styles
+                    ? "font-semibold text-black border-b-2" 
                     : "text-gray-500"
                 }
               >
@@ -92,7 +92,7 @@ const NavBar = () => {
                   to="/profile"
                   className={({ isActive }) =>
                     isActive
-                      ? "font-semibold text-black border-b-2" // Active state styles
+                      ? "font-semibold text-black border-b-2" 
                       : "text-gray-500"
                   }
                 >
@@ -106,9 +106,13 @@ const NavBar = () => {
         <div className="hidden lg:flex navbar-end gap-6">
           {user ? (
             <>
-              <span className="text-sm font-semibold text-green-600">
-                ৳{user.credit || 0}
-              </span>
+              <h1 className="text-gray-500">
+                Current Balance:
+                <span className="text-sm font-semibold text-green-600">
+                  {" "}
+                  ৳{user.credit || 0}
+                </span>
+              </h1>
 
               <div className="dropdown dropdown-end">
                 <div
@@ -169,8 +173,6 @@ const NavBar = () => {
             </>
           )}
         </div>
-
-        {/* Hamburger Menu for mobile screens */}
         <div className="flex lg:hidden navbar-end relative">
           {user ? (
             <div className="dropdown dropdown-end">
@@ -196,9 +198,12 @@ const NavBar = () => {
                 className="menu menu-sm dropdown-content absolute right-0 mt-3.5 w-40 bg-base-100 rounded-box p-2 shadow z-10"
               >
                 <li>
-                  <span className="text-sm font-semibold text-green-600">
-                    ৳{user.credit || 0}
-                  </span>
+                  <h1>
+                    Balance:
+                    <span className="text-sm font-semibold text-green-600">
+                      ৳{user.credit || 0}
+                    </span>
+                  </h1>
                 </li>
                 <li>
                   <Link to="/profile">My Profile</Link>

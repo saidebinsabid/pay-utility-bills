@@ -2,6 +2,7 @@
 import React, { useContext, useState } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const UpdateProfile = () => {
   const { user, updateUser, setUser } = useContext(AuthContext);
@@ -14,10 +15,15 @@ const UpdateProfile = () => {
     updateUser({ displayName: name, photoURL })
       .then(() => {
         setUser({ ...user, displayName: name, photoURL });
-        navigate('/profile'); // Go back to profile page
+        toast.success('Congress! Profile updated successfully!');
+        navigate('/profile');
       })
-      .catch(err => console.error("Update failed:", err));
+      .catch(err => {
+        console.error("Update failed:", err);
+        toast.error('Failed to update profile.');
+      });
   };
+  
 
   return (
     <form onSubmit={handleUpdate} className="max-w-md mx-auto mt-10 p-6 border rounded shadow space-y-4">

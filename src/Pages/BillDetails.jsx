@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
-import NavBar from "../Components/NavBar";
 import BillsDetailsCard from "../Components/BillsDetailsCard";
-import Footer from "../Components/Footer";
-import { ToastContainer } from "react-toastify";
+
 
 const BillDetails = () => {
   const data = useLoaderData();
@@ -15,7 +13,6 @@ const BillDetails = () => {
   }, [data, id]);
   return (
     <>
-      <ToastContainer></ToastContainer>
       <div className="w-11/12 mx-auto my-16">
         <h1 className="text-center mb-8 text-3xl font-semibold">
           Quickly pay- your{" "}

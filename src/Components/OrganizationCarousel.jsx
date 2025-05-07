@@ -32,7 +32,7 @@ const OrganizationCarousel = () => {
 
         <Swiper
           modules={[Autoplay]}
-          spaceBetween={20}
+          spaceBetween={26}
           slidesPerView={4}
           loop={true}
           autoplay={{

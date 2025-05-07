@@ -46,6 +46,7 @@ const Hero = () => {
     >
       <Swiper
         modules={[Autoplay, Pagination]}
+        spaceBetween={4}
         pagination={{ clickable: true }}
         autoplay={{ delay: 2000, disableOnInteraction: false }}
         loop={true}
