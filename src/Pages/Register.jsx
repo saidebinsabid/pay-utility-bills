@@ -1,15 +1,16 @@
-import React, { use, useState } from 'react';
-import { AuthContext } from '../Provider/AuthProvider';
-import { Link, useNavigate } from 'react-router';
+import React, { use, useState } from "react";
+import { AuthContext } from "../Provider/AuthProvider";
+import { Link, useNavigate } from "react-router";
 import { FcGoogle } from "react-icons/fc";
 const Register = () => {
-  const {createUser, setUser, updateUser, createUserGoogle} = use(AuthContext);
+  const { createUser, setUser, updateUser, createUserGoogle } =
+    use(AuthContext);
   const [nameError, setNameError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
-  const handleRegister = (e)=>{
+  const handleRegister = (e) => {
     e.preventDefault();
     // console.log(e.target);
     const form = e.target;
@@ -18,86 +19,90 @@ const Register = () => {
     const photo = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
-    if(name.length < 5){
+    if (name.length < 5) {
       setNameError("Name Should be more than 5 character");
       setLoading(false);
       return;
-    }
-    else{
+    } else {
       setNameError("");
     }
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
     if (!passwordRegex.test(password)) {
-      setPasswordError("Password must have at least 1 uppercase, 1 lowercase letter, and be at least 6 characters long.");
+      setPasswordError(
+        "Password must have at least 1 uppercase, 1 lowercase letter, and be at least 6 characters long."
+      );
       setLoading(false);
       return;
     }
     // console.log(name, photo, email, password);
     createUser(email, password)
-    .then(result => {
+      .then((result) => {
         const user = result.user;
         // console.log(user);
-        updateUser({displayName: name, photoURL: photo})
-        .then(()=>{
-          setUser({...user, displayName: name, 
-            photoURL: photo,credit: 10000,});
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({
+              ...user,
+              displayName: name,
+              photoURL: photo,
+              credit: 10000,
+            });
             setLoading(false);
             navigate(location.state?.from?.pathname || "/", { replace: true });
-        })
-        .catch(()=>{
-          // console.log(error);
-          setUser(user);
-          setLoading(false);
-          navigate(location.state?.from?.pathname || "/", { replace: true });
-        })
-        
-    })
-    .catch(() =>{
+          })
+          .catch(() => {
+            // console.log(error);
+            setUser(user);
+            setLoading(false);
+            navigate(location.state?.from?.pathname || "/", { replace: true });
+          });
+      })
+      .catch(() => {
         // console.log(error.message);
         setLoading(false);
-    })
-}
-const handleSignInGoogle = () => {
-  setLoading(true);
-  createUserGoogle()
-    .then(result => {
-      const user = result.user;
-      const name = user.displayName || "Google User";
-      const photo = user.photoURL || "";
-      const email = user.email;
+      });
+  };
+  const handleSignInGoogle = () => {
+    setLoading(true);
+    createUserGoogle()
+      .then((result) => {
+        const user = result.user;
+        const name = user.displayName || "Google User";
+        const photo = user.photoURL || "";
+        const email = user.email;
 
-      // Optional: updateUser if you want to modify displayName/photo
-      updateUser({ displayName: name, photoURL: photo })
-        .then(() => {
-          setUser({
-            ...user,
-            displayName: name,
-            photoURL: photo,
-            email: email,
-            credit: 10000,
+        // Optional: updateUser if you want to modify displayName/photo
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({
+              ...user,
+              displayName: name,
+              photoURL: photo,
+              email: email,
+              credit: 10000,
+            });
+            setLoading(false);
+            navigate(location.state?.from?.pathname || "/", { replace: true });
+          })
+          .catch((error) => {
+            console.error("Error updating user profile:", error);
+            // Set user even if updateProfile fails
+            setUser({
+              ...user,
+              displayName: name,
+              photoURL: photo,
+              email: email,
+              credit: 10000,
+            });
+            setLoading(false);
+            navigate(location.state?.from?.pathname || "/", { replace: true });
           });
-          setLoading(false);
-          navigate(location.state?.from?.pathname || "/", { replace: true });
-        })
-        .catch(error => {
-          console.error("Error updating user profile:", error);
-          // Set user even if updateProfile fails
-          setUser({
-            ...user,
-            displayName: name,
-            photoURL: photo,
-            email: email,
-            credit: 10000,
-          });
-          setLoading(false);
-          navigate(location.state?.from?.pathname || "/", { replace: true });
-        });
-    })
-    .catch(error => {
-      console.error("Google sign-in failed:", error.message);
-      setLoading(false);
-    });
-};
+      })
+      .catch((error) => {
+        console.error("Google sign-in failed:", error.message);
+        setLoading(false);
+      });
+  };
 
   return (
     <div className="w-11/12 mx-auto flex flex-col items-center space-y-6 my-16">
@@ -114,7 +119,9 @@ const handleSignInGoogle = () => {
       <form onSubmit={handleRegister} className="w-full max-w-sm mx-auto px-4">
         <fieldset className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Full Name
+            </label>
             <input
               name="name"
               type="text"
@@ -125,7 +132,9 @@ const handleSignInGoogle = () => {
             {nameError && <p className="text-red-400 text-xs">{nameError}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Email
+            </label>
             <input
               name="email"
               type="email"
@@ -135,7 +144,9 @@ const handleSignInGoogle = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Photo URL</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Photo URL
+            </label>
             <input
               name="photo"
               type="text"
@@ -145,7 +156,9 @@ const handleSignInGoogle = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Password
+            </label>
             <input
               name="password"
               type="password"
@@ -153,7 +166,9 @@ const handleSignInGoogle = () => {
               placeholder="Password"
               required
             />
-            {passwordError && <p className="text-red-400 text-xs">{passwordError}</p>}
+            {passwordError && (
+              <p className="text-red-400 text-xs">{passwordError}</p>
+            )}
           </div>
           <button
             type="submit"
@@ -170,9 +185,10 @@ const handleSignInGoogle = () => {
           </p>
         </fieldset>
       </form>
-      <button onClick={handleSignInGoogle} className='btn'><FcGoogle size={20}/>  Login with Google</button>
+      <button onClick={handleSignInGoogle} className="btn">
+        <FcGoogle size={20} /> Sign up with Google
+      </button>
     </div>
-
   );
 };
 

@@ -2,32 +2,73 @@ import React, { use, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import { toast } from "react-toastify";
-
+import { FcGoogle } from "react-icons/fc";
 const Login = () => {
-  const { signInUser, setLoading} = use(AuthContext)
+  const { signInUser, setLoading, createUserGoogle, updateUser, setUser } =
+    use(AuthContext);
   const location = useLocation();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   // console.log(location);
   const [errorMessage, setErrorMessage] = useState("");
-  const handleLogin = (e)=>{
+  const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
     // console.log(email, password);
     signInUser(email, password)
-  .then(() => {
-    toast.success("Login Successfully");
-    const redirectTo = location.state?.from?.pathname || "/";
-    navigate(redirectTo, { replace: true });
-  })
-  .catch(error => {
-    toast.error(error.code || "Login failed");
-    setErrorMessage(error.message);
-    setLoading(false);
-  });
+      .then(() => {
+        toast.success("Login Successfully");
+        const redirectTo = location.state?.from?.pathname || "/";
+        navigate(redirectTo, { replace: true });
+      })
+      .catch((error) => {
+        toast.error(error.code || "Login failed");
+        setErrorMessage(error.message);
+        setLoading(false);
+      });
+  };
 
-  }
+  const handleGoogleLogin = () => {
+    setLoading(true);
+    createUserGoogle()
+      .then((result) => {
+        const user = result.user;
+        const name = user.displayName || "Google User";
+        const photo = user.photoURL || "";
+        const email = user.email;
+
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({
+              ...user,
+              displayName: name,
+              photoURL: photo,
+              email: email,
+              credit: 10000,
+            });
+            setLoading(false);
+            navigate(location.state?.from?.pathname || "/", { replace: true });
+          })
+          .catch((err) => {
+            console.error("Error updating Google login profile:", err);
+            setUser({
+              ...user,
+              displayName: name,
+              photoURL: photo,
+              email: email,
+              credit: 10000,
+            });
+            setLoading(false);
+            navigate(location.state?.from?.pathname || "/", { replace: true });
+          });
+      })
+      .catch((err) => {
+        console.error("Google login failed:", err);
+        setLoading(false);
+      });
+  };
+
   return (
     <div className="w-11/12 mx-auto flex flex-col items-center space-y-3 my-16">
       <div className="text-center space-y-3">
@@ -44,7 +85,7 @@ const Login = () => {
               Email
             </label>
             <input
-            name='email'
+              name="email"
               type="email"
               className="input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
               placeholder="Email"
@@ -55,7 +96,7 @@ const Login = () => {
               Password
             </label>
             <input
-            name='password'
+              name="password"
               type="password"
               className="input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
               placeholder="Password"
@@ -66,7 +107,9 @@ const Login = () => {
               Forgot password?
             </span>
           </div>
-          {errorMessage && <p className="text-red-400 text-xs">{errorMessage}</p>}
+          {errorMessage && (
+            <p className="text-red-400 text-xs">{errorMessage}</p>
+          )}
           <button
             type="submit"
             className="btn w-full py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg"
@@ -81,6 +124,9 @@ const Login = () => {
           </p>
         </fieldset>
       </form>
+      <button onClick={handleGoogleLogin} className="btn">
+        <FcGoogle size={20} /> Login with Google
+      </button>
     </div>
   );
 };

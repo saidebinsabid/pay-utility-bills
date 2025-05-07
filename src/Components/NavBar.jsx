@@ -79,7 +79,7 @@ const NavBar = () => {
                 to="/bills"
                 className={({ isActive }) =>
                   isActive
-                    ? "font-semibold text-black border-b-2" 
+                    ? "font-semibold text-black border-b-2"
                     : "text-gray-500"
                 }
               >
@@ -92,7 +92,7 @@ const NavBar = () => {
                   to="/profile"
                   className={({ isActive }) =>
                     isActive
-                      ? "font-semibold text-black border-b-2" 
+                      ? "font-semibold text-black border-b-2"
                       : "text-gray-500"
                   }
                 >
@@ -124,7 +124,7 @@ const NavBar = () => {
                     <img
                       className="p-1 rounded-full object-contain"
                       src={
-                        user.photoURL ||
+                        user?.photoURL ||
                         "https://img.freepik.com/free-vector/smiling-young-man-glasses_1308-174702.jpg?ga=GA1.1.342230302.1735884929&semt=ais_hybrid&w=740"
                       }
                       alt="user avatar"
@@ -185,7 +185,7 @@ const NavBar = () => {
                   <img
                     className="p-1 rounded-full object-contain"
                     src={
-                      user.photoURL ||
+                      user?.photoURL ||
                       "https://img.freepik.com/free-vector/smiling-young-man-glasses_1308-174702.jpg?ga=GA1.1.342230302.1735884929&semt=ais_hybrid&w=740"
                     }
                     alt="user avatar"
