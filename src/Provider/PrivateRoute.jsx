@@ -3,17 +3,24 @@ import { AuthContext } from './AuthProvider';
 import { Navigate, useLocation } from 'react-router';
 import Loading from '../Pages/Loading';
 
-const PrivateRoute = ({children}) => {
-    const {user, loading} = use(AuthContext);
+const PrivateRoute = ({ children }) => {
+    const { user, loading } = use(AuthContext);
     const location = useLocation();
-    // console.log(location);
-    if(loading){
-        return <Loading></Loading>;
+    
+    // If loading, show the loading spinner
+    if (loading) {
+        return <Loading />;
     }
-    if(user && user ?.email){
-    return children;
+
+    // If user is logged in, show the children (protected route)
+    if (user && user?.email) {
+        return children;
     }
-    return <Navigate to='/auth/login' state={{ from: location }} replace />;
+
+    // If user is not logged in, redirect to login page
+    return <Navigate 
+    to='/auth/login' 
+    state={{ from: location }} replace />;
 };
 
 export default PrivateRoute;

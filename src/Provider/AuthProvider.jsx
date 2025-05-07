@@ -13,6 +13,7 @@ const auth = getAuth(app);
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  
   const createUser = (email, password) => {
     setLoading(true);
     return createUserWithEmailAndPassword(auth, email, password);
@@ -30,10 +31,13 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
-        
+        const { displayName, email, uid, photoURL } = currentUser;
         const extendedUser = {
-          ...currentUser,
-          credit: currentUser.credit ?? 10000, 
+          displayName,
+          email,
+          uid,
+          photoURL,
+          credit: 10000, // default or fetched from DB
         };
         setUser(extendedUser);
       } else {
@@ -41,6 +45,7 @@ const AuthProvider = ({ children }) => {
       }
       setLoading(false);
     });
+
     return () => unsubscribe();
   }, []);
 

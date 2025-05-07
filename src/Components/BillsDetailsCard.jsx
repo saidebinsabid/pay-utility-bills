@@ -1,13 +1,13 @@
 import React, { use, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import { toast } from "react-toastify";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const BillsDetailsCard = ({ bills }) => {
   const { user, setUser } = use(AuthContext);
+  const navigate = useNavigate();
   const [isPaid, setIsPaid] = useState(false);
   const {
-    id,
     bill_type,
     organization_img,
     icon,
@@ -30,6 +30,9 @@ const BillsDetailsCard = ({ bills }) => {
       setUser(updatedUser);
       setIsPaid(true);
       toast.success("Bill paid successfully!");
+      setTimeout(() => {
+        navigate("/bills", { state: { paidBillId: bills.id } });
+      }, 2500);
     } else {
       toast.error("Insufficient credit to pay the bill.");
     }

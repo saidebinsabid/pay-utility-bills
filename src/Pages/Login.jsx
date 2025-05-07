@@ -17,7 +17,8 @@ const Login = () => {
     signInUser(email, password)
     .then(() => {
       alert('Login Successfully');
-      navigate(location.state?.from?.pathname || "/");
+      const redirectTo = location.state?.from?.pathname || "/";
+        navigate(redirectTo, { replace: true });
     })
     .catch(error =>{
       setErrorMessage(error.code)

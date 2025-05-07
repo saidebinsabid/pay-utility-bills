@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"; // Use 'react-router-dom' for routing
 import { useContext } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import Loading from "../Pages/Loading";
+import { NavLink } from "react-router";
 
 const NavBar = () => {
   const { user, logoutUser, loading } = useContext(AuthContext);
@@ -72,15 +73,32 @@ const NavBar = () => {
         </div>
 
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">
-            <li>
-              <Link to="/bills">Bills Page</Link>
-            </li>
-            {user && (
-              <li>
-                <Link to="/profile">My Profile</Link>{" "}
-              </li>
-            )}
+          <ul className="menu-horizontal px-1 gap-8">
+          <li>
+          <NavLink
+            to="/bills"
+            className={
+              ({ isActive }) =>
+                isActive
+                  ? "font-semibold text-black border-b-2" // Active state styles
+                  : "text-gray-500"
+            }
+          >
+            Bills Page
+          </NavLink>
+        </li>
+        {user && (
+          <li>
+            <NavLink to="/profile"
+            className={
+              ({ isActive }) =>
+                isActive
+                  ? "font-semibold text-black border-b-2" // Active state styles
+                  : "text-gray-500"
+            }
+            >My Profile</NavLink>{" "}
+          </li>
+        )}
           </ul>
         </div>
 
@@ -97,11 +115,12 @@ const NavBar = () => {
                   role="button"
                   className="btn btn-ghost btn-circle avatar"
                 >
-                  <div className="w-10 rounded-full">
+                  <div className="w-10 rounded-full object-contain bg-slate-400">
                     <img
+                    className="p-1 rounded-full object-contain"
                       src={
                         user.photoURL ||
-                        "https://img.daisyui.com/images/profile/demo/yellingcat@192.webp"
+                        "https://img.freepik.com/free-vector/smiling-young-man-glasses_1308-174702.jpg?ga=GA1.1.342230302.1735884929&semt=ais_hybrid&w=740"
                       }
                       alt="user avatar"
                     />
@@ -111,6 +130,7 @@ const NavBar = () => {
                   tabIndex={0}
                   className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52"
                 >
+                 
                   <li>
                     <Link to="/bills">Bills Page</Link>
                   </li>
@@ -159,21 +179,24 @@ const NavBar = () => {
                 role="button"
                 className="btn btn-ghost btn-circle avatar"
               >
-                <div className="w-10 rounded-full">
-                  <img
-                    src={
-                      user.photoURL ||
-                      "https://img.daisyui.com/images/profile/demo/yellingcat@192.webp"
-                    }
-                    alt="user avatar"
-                  />
-                </div>
+                <div className="w-10 rounded-full object-contain bg-slate-400">
+                    <img
+                    className="p-1 rounded-full object-contain"
+                      src={
+                        user.photoURL ||
+                        "https://img.freepik.com/free-vector/smiling-young-man-glasses_1308-174702.jpg?ga=GA1.1.342230302.1735884929&semt=ais_hybrid&w=740"
+                      }
+                      alt="user avatar"
+                    />
+                  </div>
               </div>
 
               <ul
                 tabIndex={0}
                 className="menu menu-sm dropdown-content absolute right-0 mt-3.5 w-40 bg-base-100 rounded-box p-2 shadow z-10"
               >
+                 <li><span className="text-sm font-semibold text-green-600">৳{user.credit || 0}</span>
+                 </li>
                 <li>
                   <Link to="/profile">My Profile</Link>
                 </li>

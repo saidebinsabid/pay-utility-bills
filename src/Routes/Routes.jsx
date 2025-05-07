@@ -9,51 +9,66 @@ import PrivateRoute from "../Provider/PrivateRoute";
 import MyProfile from "../Pages/MyProfile";
 import BillDetails from "../Pages/BillDetails";
 import Loading from "../Pages/Loading";
+import UpdateProfile from "../Pages/UpdateProfile";
 
 const router = createBrowserRouter([
-    {
-        path: '/',
-        Component: HomeLayout,
-        children:[
-            {
-                path: '/',
-                Component: Home,
-            },
-            {
-                path:'/bills',
-                element: <PrivateRoute>
-                    <Bills></Bills>
-                </PrivateRoute>,
-                loader: ()=> fetch('/bills.json'),
-                hydrateFallbackElement: <Loading></Loading>
-            },
-            {
-                path: '/billsDetails/:id',
-                element: <PrivateRoute>
-                    <BillDetails></BillDetails>
-                </PrivateRoute>,
-                loader: ()=> fetch('/bills.json'),
-                hydrateFallbackElement: <Loading></Loading> 
-            },
-            {
-                path: '/profile',
-                element: <PrivateRoute><MyProfile /></PrivateRoute>, 
-            },
-        ]
-    },
-    {
-        path: '/auth',
-        Component: AuthLayout,
-        children:[
-            {
-                path:'/auth/login',
-                Component: Login,
-            },
-            {
-                path:'/auth/register',
-                Component: Register,
-            },
-        ]
-    }
+  {
+    path: "/",
+    Component: HomeLayout,
+    children: [
+      {
+        path: "/",
+        Component: Home,
+      },
+      {
+        path: "/bills",
+        element: (
+          <PrivateRoute>
+            <Bills></Bills>
+          </PrivateRoute>
+        ),
+        loader: () => fetch("/bills.json"),
+        hydrateFallbackElement: <Loading></Loading>,
+      },
+      {
+        path: "/billsDetails/:id",
+        element: (
+          <PrivateRoute>
+            <BillDetails></BillDetails>
+          </PrivateRoute>
+        ),
+        loader: () => fetch("/bills.json"),
+        hydrateFallbackElement: <Loading></Loading>,
+      },
+      {
+        path: "/profile",
+        element: (
+          <PrivateRoute>
+            <MyProfile />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/profile/update",
+        element:( <PrivateRoute><UpdateProfile></UpdateProfile></PrivateRoute>
+          
+        ),
+      },
+    ],
+  },
+  {
+    path: "/auth",
+    element: <AuthLayout></AuthLayout>,
+    children: [
+      {
+        path: "/auth/login",
+       element: <Login></Login>,
+      },
+      {
+        path: "/auth/register",
+        element: <Register></Register>,
+      },
+    ],
+  },
 ]);
-export default router
+export default router;
