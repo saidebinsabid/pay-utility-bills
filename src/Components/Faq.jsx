@@ -46,7 +46,9 @@ export const Faq = () => {
     fetch("/faq.json")
       .then((res) => res.json())
       .then((data) => setFaqs(data))
-      .catch((err) => console.error("Failed to load FAQs:", err));
+      .catch((err) => 
+        console.error("Failed to load FAQs:", err)
+    );
   }, []);
 
   return (

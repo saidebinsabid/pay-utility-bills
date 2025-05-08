@@ -18,8 +18,8 @@ const UpdateProfile = () => {
         toast.success('Congress! Profile updated successfully!');
         navigate('/profile');
       })
-      .catch(err => {
-        console.error("Update failed:", err);
+      .catch(() => {
+        // console.error("Update failed:", err);
         toast.error('Failed to update profile.');
       });
   };

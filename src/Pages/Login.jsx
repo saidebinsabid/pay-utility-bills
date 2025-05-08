@@ -50,8 +50,8 @@ const Login = () => {
             setLoading(false);
             navigate(location.state?.from?.pathname || "/", { replace: true });
           })
-          .catch((err) => {
-            console.error("Error updating Google login profile:", err);
+          .catch(() => {
+            // console.error("Error updating Google login profile:", err);
             setUser({
               ...user,
               displayName: name,
@@ -63,8 +63,8 @@ const Login = () => {
             navigate(location.state?.from?.pathname || "/", { replace: true });
           });
       })
-      .catch((err) => {
-        console.error("Google login failed:", err);
+      .catch(() => {
+        // console.error("Google login failed:", err);
         setLoading(false);
       });
   };

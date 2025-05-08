@@ -92,8 +92,8 @@ const Register = () => {
             setLoading(false);
             navigate(location.state?.from?.pathname || "/", { replace: true });
           })
-          .catch((error) => {
-            console.error("Error updating user profile:", error);
+          .catch(() => {
+            // console.error("Error updating user profile:", error);
             setUser({
               ...user,
               displayName: name,
