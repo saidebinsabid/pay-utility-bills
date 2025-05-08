@@ -51,14 +51,21 @@ const BillCard = ({ bill, isPaid }) => {
         Amount: <span className="font-bold">{amount} BDT</span>
       </p>
       <p>Due Date: {formattedDate}</p>
-      <Link
-        to={`/billsDetails/${id}`}
-        className={`mt-2 px-2 py-2 w-44 ${
-          isPaid ? "bg-gray-400 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"
-        } text-white rounded text-center`}
-      >
-        Pay
-      </Link>
+      {isPaid ? (
+  <button
+    className="mt-2 px-2 py-2 w-44 bg-gray-400 text-white rounded cursor-not-allowed"
+    disabled
+  >
+    Paid
+  </button>
+) : (
+  <Link
+    to={`/billsDetails/${id}`}
+    className="mt-2 px-2 py-2 w-44 bg-green-600 hover:bg-green-700 text-white rounded text-center"
+  >
+    Pay
+  </Link>
+)}
     </div>
   </div>
   );
