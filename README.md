@@ -62,28 +62,6 @@ The purpose of **ZayMyBill** is to create a convenient and secure way for users 
 
 ---
 
-## 📦 JSON Data Structure (Sample)
-
-```json
-[
-  {
-    "id": 1,
-    "bill_type": "electricity",
-    "icon": "https://link-to-electricity-icon",
-    "organization": "DESCO",
-    "amount": 1890,
-    "due-date": "2025-03-22T06:57:58.110Z"
-  },
-  {
-    "id": 2,
-    "bill_type": "gas",
-    "icon": "https://link-to-gas-icon",
-    "organization": "Tista",
-    "amount": 1488,
-    "due-date": "2025-03-28T06:57:58.110Z"
-  }
-]
-```json
 ## 🎨 UI/UX Design
 
 ### 🎨 Color Palette
@@ -111,4 +89,5 @@ The purpose of **ZayMyBill** is to create a convenient and secure way for users 
 ```jsx
 const [balance, setBalance] = useState(10000);
 const [billsPaid, setBillsPaid] = useState([]);
+
 
