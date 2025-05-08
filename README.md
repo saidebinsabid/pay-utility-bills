@@ -14,8 +14,8 @@ The purpose of **ZayMyBill** is to create a convenient and secure way for users 
 ---
 
 ## 🏗 Project Architecture
-
--pay-utility-bill/
+```
+pay-utility-bill/
 ├── public/
 └── src/
 ├── assets/
@@ -25,7 +25,7 @@ The purpose of **ZayMyBill** is to create a convenient and secure way for users 
 ├── routes/
 ├── App.jsx
 └── main.jsx
-
+```
 ---
 
 ## ✨ Core Features
@@ -61,7 +61,29 @@ The purpose of **ZayMyBill** is to create a convenient and secure way for users 
 - **Authentication**: Login, register with form validation and Google auth  
 
 ---
+## 📦 JSON Data Structure (Sample)
 
+```json
+[
+  {
+    "id": 1,
+    "bill_type": "electricity",
+    "icon": "https://link-to-electricity-icon",
+    "organization": "DESCO",
+    "amount": 1890,
+    "due-date": "2025-03-22T06:57:58.110Z"
+  },
+  {
+    "id": 2,
+    "bill_type": "gas",
+    "icon": "https://link-to-gas-icon",
+    "organization": "Tista",
+    "amount": 1488,
+    "due-date": "2025-03-28T06:57:58.110Z"
+  }
+]
+```
+---
 ## 🎨 UI/UX Design
 
 ### 🎨 Color Palette
@@ -90,4 +112,45 @@ The purpose of **ZayMyBill** is to create a convenient and secure way for users 
 const [balance, setBalance] = useState(10000);
 const [billsPaid, setBillsPaid] = useState([]);
 
+```
+---
+## ⚡ Performance Optimizations
 
+- **Route Protection**: Conditional rendering ensures only authenticated users can access protected pages  
+- **Lazy Loading**: Improves initial load performance by loading components only when needed  
+- **State Lifting**: Prevents prop drilling by moving state management to higher-level components  
+
+---
+
+## 🚀 Future Enhancements
+
+- ✅ Bill payment history and transaction logs  
+- ✅ Monthly bill reports and visualizations  
+- ✅ Addition of more utility types (e.g., tuition, phone recharge)  
+- ✅ Email/SMS notifications after successful bill payments  
+- ✅ Mobile App with React Native  
+- ✅ Integration with real payment gateways (e.g., SSLCommerz, bKash)  
+
+---
+
+## 🛠 NPM Packages Used
+
+### Core Packages
+- `react`: JavaScript library for building user interfaces  
+- `react-dom`: Provides DOM-specific methods for React  
+- `tailwindcss`: Utility-first CSS framework for styling  
+- `react-toastify`: Toast notifications (success, error, etc.)
+
+### Authentication
+- `firebase`: Authentication (Google login) and database storage
+
+### Icons & UI Components
+- `react-icons`: Icon library for React  
+- `swiper`: Carousels/slider components
+
+### Development Tools
+- `react-scripts`: Scripts/configuration used by Create React App    
+- `prettier`: Code formatting  
+---
+## 🚀 Live Project Link
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-%20-%2300C853?style=for-the-badge&logo=appveyor)](https://zap-my-bill.netlify.app/)
