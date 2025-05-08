@@ -1,20 +1,27 @@
-ZayMyBill - Bill Payment Simplified 💳💡🔥💧
+# ZayMyBill 💳💡🔥💧  
+**Bill Payment Simplified**
 
-📋 Project Overview
-ZayMyBill is a secure, modern, and user-friendly web application that streamlines utility bill payments. It allows users to view and pay bills for electricity, gas, water, internet, and more—all in one place. Built using React and styled with Tailwind CSS, it features seamless authentication, protected routes, balance management, and interactive UI elements.
+## 📋 Project Overview
 
-🎯 Purpose of the Project
-The purpose of this project is to simplify utility bill management for users by offering a secure and visually appealing web platform where they can pay multiple types of bills efficiently and safely. It’s aimed at reducing friction in day-to-day bill handling while showcasing modern web development techniques with real-world use cases.
+**ZayMyBill** is a secure and user-friendly web application designed to simplify utility bill payments for users. It allows individuals to view and pay their electricity, gas, water, internet, and other bills all in one place. Built with **React** and styled using **Tailwind CSS**, the app provides a clean, modern, and responsive interface. The application features seamless user authentication, protected routes for secure browsing, and toast notifications for real-time feedback on user actions.
 
-🏗 Project Architecture
+---
 
-zaymybill/
-├── public/             # Static files
+## 🎯 Purpose of the Project
+
+The purpose of **ZayMyBill** is to create a convenient and secure way for users to manage and pay utility bills online. By consolidating multiple services in one platform, it minimizes the complexity of bill payments while offering a streamlined user experience.
+
+---
+
+## 🏗 Project Architecture
+
+pay-utility-bill/
+├── public/
 └── src/
-    ├── assets/         # Fonts, logos, bill icons
-    ├── components/     # NavBar, Footer, BillCard, BillDetails, Carousel, etc.
-    ├── pages/          # Home, Bills, Login, Register, Profile, BillDetails
-    ├── context/        # AuthProvider, BalanceContext
-    ├── routes/         # ProtectedRoute component
-    ├── App.jsx         # Main app with route definitions
-    └── main.jsx        # Entry point
+├── assets/
+├── components/
+├── pages/
+├── context/
+├── routes/
+├── App.jsx
+└── main.jsx
