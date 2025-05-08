@@ -15,16 +15,16 @@ The purpose of **ZayMyBill** is to create a convenient and secure way for users 
 
 ## 🏗 Project Architecture
 
--- pay-utility-bill/
--- ├── public/
---- └── src/
-----├── assets/
---├── components/
---├── pages/
---├── context/
--- ├── routes/
--- ├── App.jsx
---└── main.jsx
+-pay-utility-bill/
+├── public/
+└── src/
+├── assets/
+├── components/
+├── pages/
+├── context/
+├── routes/
+├── App.jsx
+└── main.jsx
 
 ---
 
