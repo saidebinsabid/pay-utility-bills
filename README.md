@@ -25,3 +25,61 @@ pay-utility-bill/
 ├── routes/
 ├── App.jsx
 └── main.jsx
+
+---
+
+## ✨ Core Features
+
+### 🔐 Authentication & Protected Routes
+- Login & Registration with form validation
+- Social login via Google
+- Protected routes with redirection after login
+
+### 💼 Bills Management
+- View and pay bills from organizations like DESCO, WASA, etc.
+- Prevent duplicate bill payments
+- Bill data sourced from JSON
+
+### 💳 Balance & Payment
+- Starting user balance: ৳10,000
+- Deduction on payment, updated in real-time
+- Balance shown in navbar dropdown
+
+### 🔔 User Feedback
+- Toast notifications for actions
+- Real-time error and success messages
+
+---
+
+## 🧩 Key UI Components
+
+- **NavBar**: Dynamic links and balance display with profile dropdown  
+- **Home Page**: Carousel + organization cards  
+- **Bills Page**: Lists all bills with payment buttons  
+- **BillDetails Page**: Two-column layout for detailed view + payment  
+- **Profile Page**: Displays user data with update feature  
+- **Authentication**: Login, register with form validation and Google auth  
+
+---
+
+## 📦 JSON Data Structure (Sample)
+
+```json
+[
+  {
+    "id": 1,
+    "bill_type": "electricity",
+    "icon": "https://link-to-electricity-icon",
+    "organization": "DESCO",
+    "amount": 1890,
+    "due-date": "2025-03-22T06:57:58.110Z"
+  },
+  {
+    "id": 2,
+    "bill_type": "gas",
+    "icon": "https://link-to-gas-icon",
+    "organization": "Tista",
+    "amount": 1488,
+    "due-date": "2025-03-28T06:57:58.110Z"
+  }
+]
