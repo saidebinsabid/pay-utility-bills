@@ -83,3 +83,32 @@ pay-utility-bill/
     "due-date": "2025-03-28T06:57:58.110Z"
   }
 ]
+
+## 🎨 UI/UX Design
+
+### 🎨 Color Palette
+- **Primary**: `#1E3A8A`
+- **Secondary**: `#E0F2FE`
+- **Accents**: Green (Success), Red (Error), White (Contrast)
+
+### 🖋 Typography
+- **Headings**: Poppins  
+- **Text**: Roboto
+
+### 🧱 Design Elements
+- Fully responsive layout
+- SwiperJS carousel for hero banners
+- Smooth form transitions and interactive input fields
+- Clean, modern interface inspired by banking UI
+
+---
+
+## 🧠 State Management
+
+- `useContext` + `useState` used for global state management
+- Toast notifications and balance are shared via React Context
+
+```jsx
+const [balance, setBalance] = useState(10000);
+const [billsPaid, setBillsPaid] = useState([]);
+
