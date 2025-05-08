@@ -4,7 +4,7 @@ import { AuthContext } from "../Provider/AuthProvider";
 import { toast } from "react-toastify";
 import { FcGoogle } from "react-icons/fc";
 const Login = () => {
-  const { signInUser, setLoading, createUserGoogle, updateUser, setUser } =
+  const { signInUser, setLoading, createUserGoogle, updateUser, setUser, resetPassword } =
     use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
@@ -77,6 +77,10 @@ const Login = () => {
           We are glad to see you again! Pay bills with confidence and ease,{" "}
           <br /> all in one place.
         </p>
+        <button onClick={handleGoogleLogin} className="btn">
+        <FcGoogle size={20} /> Login with Google
+      </button><br />
+        <h1 className="text-gray-400">..........................<span className="text-black">OR</span>..........................</h1>
       </div>
       <form onSubmit={handleLogin} className="w-full max-w-sm mx-auto px-4">
         <fieldset className="space-y-4">
@@ -103,10 +107,23 @@ const Login = () => {
             />
           </div>
           <div className="text-right">
-            <span href="#" className="text-sm text-green-600 hover:underline">
-              Forgot password?
-            </span>
-          </div>
+  <button
+    type="button"
+    onClick={() => {
+      const email = prompt("Enter your registered email:");
+      if (email) {
+        resetPassword(email)
+          .then(() => toast.success("Password reset email sent!"))
+          .catch((err) => toast.error(err.message))
+          .finally(() => setLoading(false));
+      }
+    }}
+    className="text-sm text-green-600 hover:underline"
+  >
+    Forgot password?
+  </button>
+</div>
+
           {errorMessage && (
             <p className="text-red-400 text-xs">{errorMessage}</p>
           )}
@@ -124,9 +141,7 @@ const Login = () => {
           </p>
         </fieldset>
       </form>
-      <button onClick={handleGoogleLogin} className="btn">
-        <FcGoogle size={20} /> Login with Google
-      </button>
+
     </div>
   );
 };

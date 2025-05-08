@@ -6,6 +6,7 @@ import SimpleAs from '../Components/SimpleAs';
 import { AuthContext } from '../Provider/AuthProvider';
 import { useLocation } from 'react-router';
 import { toast } from 'react-toastify';
+import { Faq } from '../Components/Faq';
 
 const Home = () => {
     const {user} = use(AuthContext)
@@ -24,6 +25,7 @@ const Home = () => {
                     <>
                     <UseCase></UseCase>
                     <SimpleAs></SimpleAs>
+                    <Faq></Faq>
                     </>
                 )
             }

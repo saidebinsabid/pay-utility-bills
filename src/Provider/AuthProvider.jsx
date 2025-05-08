@@ -4,6 +4,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -53,6 +54,10 @@ const AuthProvider = ({ children }) => {
 
     return () => unsubscribe();
   }, []);
+  const resetPassword = (email) => {
+    setLoading(true);
+    return sendPasswordResetEmail(auth, email);
+  };
 
   const authData = {
     user,
@@ -64,6 +69,7 @@ const AuthProvider = ({ children }) => {
     setLoading,
     updateUser,
     createUserGoogle,
+    resetPassword
   };
   return <AuthContext value={authData}>{children}</AuthContext>;
 };

@@ -1,0 +1,23 @@
+[
+    {
+      "id": 1,
+      "question": "Is there any fee for using ZapMyBill?",
+      "answer": "ZapMyBill is free to use. However, some third-party service charges may apply depending on the biller."
+    },
+    {
+      "id": 2,
+      "question": "What types of bills can I pay through ZapMyBill?",
+      "answer": "You can pay your electricity bills, utility bills, and credit card bills using your available credit balance."
+    },
+    {
+      "id": 3,
+      "question": "Can I update my profile information?",
+      "answer": "Yes. After logging in, go to the 'Profile' section to update your name and profile photo anytime."
+    },
+    {
+      "id": 4,
+      "question": "I forgot my password. How can I reset it?",
+      "answer": "Click on Forgot Password? on the login page, enter your registered email, and follow the instructions to reset your password."
+    }
+  ]
+  
