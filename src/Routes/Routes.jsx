@@ -10,6 +10,7 @@ import MyProfile from "../Pages/MyProfile";
 import BillDetails from "../Pages/BillDetails";
 import Loading from "../Pages/Loading";
 import UpdateProfile from "../Pages/UpdateProfile";
+import ErrorPage from "../Pages/ErrorPage";
 
 const router = createBrowserRouter([
   {
@@ -70,5 +71,9 @@ const router = createBrowserRouter([
       },
     ],
   },
+  {
+    path: '/*',
+    element: <ErrorPage></ErrorPage>
+  }
 ]);
 export default router;
